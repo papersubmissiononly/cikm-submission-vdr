@@ -1,0 +1,49 @@
+# Phase 10 E0: Stage 2 joint refinement, ALIGN-ONLY (control)
+# γ=0 → no rank loss; only L_q + L_d (pointwise alignment).
+# Unfreezes Q encoder while continuing D refinement on top of the 768d sibling.
+
+# === Architecture ===
+doc_visual_encoder: OpenGVLab/InternViT-300M-448px-V2_5
+doc_text_backbone: answerdotai/ModernBERT-base
+query_backbone: distilbert/distilbert-base-uncased
+embed_dim: 768
+visual_encoder_lr_scale: 0.033
+pool_type: mean
+query_pool_type: mean
+seed: 42
+
+# === Init checkpoints ===
+init_doc_ckpt: ${PROJECT_ROOT}/checkpoints/distilvdr-doc-768d/doc_model.pt
+init_query_ckpt: ${PROJECT_ROOT}/checkpoints/distilvdr-query-768d/best/query_model.pt
+
+# === Dynamic tiling (match the 768d sibling) ===
+use_tiling: true
+tile_min_num: 1
+tile_max_num: 6
+tile_use_thumbnail: true
+tile_max_total: 7
+
+# === Data ===
+original_arrow_dir: ${DATA_ROOT}/data/processed/train
+original_teacher_h5: ${PROJECT_ROOT}/cache/teacher_8b/teacher_8b_train.h5
+translated_mapping_path: ${PROJECT_ROOT}/data/translated_pairs/translated_mapping.jsonl
+translated_teacher_h5_path: ${PROJECT_ROOT}/cache/teacher_8b/teacher_8b_translated_queries.h5
+max_query_length: 512
+
+# === Loss ===
+alpha: 1.0
+beta: 1.0
+gamma: 0.5
+tau: 0.02
+rank_loss: kl
+
+# === Training ===
+batch_size: 16
+grad_accum: 8          # eff batch = 16 × 2 GPU × 8 = 256
+epochs: 1
+peak_lr: 2.0e-5
+warmup_pct: 0.05
+num_workers: 16
+
+output_dir: ${PROJECT_ROOT}/outputs/phase10_kl_0.5
+experiment: phase10_stage2_kl_0.5

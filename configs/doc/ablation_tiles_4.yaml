@@ -1,0 +1,40 @@
+# B ablation: train with tile_max_num=4 (vs main t6). Same data + recipe.
+
+doc_visual_encoder: OpenGVLab/InternViT-300M-448px-V2_5
+doc_text_backbone: answerdotai/ModernBERT-base
+embed_dim: 4096
+visual_encoder_lr_scale: 0.033
+seed: 42
+pool_type: mean
+
+use_tiling: true
+tile_min_num: 1
+tile_max_num: 4
+tile_use_thumbnail: true
+tile_max_total: 5
+
+original_arrow_dir: ${DATA_ROOT}/data/processed/train
+original_teacher_h5: ${PROJECT_ROOT}/cache/teacher_8b/teacher_8b_train.h5
+val_arrow_dir: ${DATA_ROOT}/data/processed/val
+val_teacher_h5_path: ${PROJECT_ROOT}/cache/teacher_8b/teacher_8b_val.h5
+
+query_checkpoint: ${PROJECT_ROOT}/checkpoints/distilvdr-query-768d/best
+query_backbone: distilbert/distilbert-base-uncased
+
+supplements:
+  - path: ${PROJECT_ROOT}/data/vdr_mega2_full/deduped_against_711k
+    embedding_path: ${PROJECT_ROOT}/cache/teacher_8b/vdr_mega2_dedup.h5
+    upsample: 1
+  - path: ${PROJECT_ROOT}/data/phase7_finance_supplement
+    embedding_path: ${PROJECT_ROOT}/cache/teacher_8b/phase7_finance.h5
+    upsample: 1
+
+batch_size: 16
+grad_accum: 8
+epochs: 3
+peak_lr: 1.0e-3
+warmup_pct: 0.03
+num_workers: 16
+
+output_dir: ${PROJECT_ROOT}/outputs/phase9_proj4096_t4
+experiment: phase9_proj4096_t4

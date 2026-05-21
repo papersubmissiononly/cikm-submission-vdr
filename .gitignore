@@ -1,0 +1,103 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg
+*.egg-info/
+.installed.cfg
+pip-log.txt
+pip-delete-this-directory.txt
+.eggs/
+
+# Distribution / packaging
+*.whl
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_meta
+
+# Testing / coverage
+.tox/
+.coverage
+.coverage.*
+.cache
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ---- Data / caches / artifacts ----
+outputs/
+cache/
+logs/
+data/processed/
+data/raw/
+data/translated_pairs/
+data/queries_combined*/
+external/
+wandb/
+
+# Large binary artifacts
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.arrow
+*.parquet
+*.feather
+
+# Image / media samples
+*.png
+*.jpg
+*.jpeg
+*.pdf
+!paper/**/*.png
+!paper/**/*.pdf
+
+# ---- LaTeX ----
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*-blx.bib
+*.dvi
+
+# Editor
+*.tmp
+*.bak

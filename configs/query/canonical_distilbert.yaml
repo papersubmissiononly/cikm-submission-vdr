@@ -1,0 +1,25 @@
+# Query encoder distilled to teacher's full 4096d output — 15 epochs.
+# v1 (peak_lr=1e-3): diverged at peak under OneCycleLR — random Linear(768→4096) head
+#   couldn't tolerate prolonged 1e-3 across 15 epochs.
+# v2 (this run): peak_lr halved to 5e-4 to keep OneCycle stable across the longer schedule.
+
+query_backbone: distilbert/distilbert-base-uncased
+embed_dim: 4096
+seed: 42
+
+query_arrow: ${PROJECT_ROOT}/data/queries_combined_8b
+query_teacher_h5: ${PROJECT_ROOT}/cache/teacher_8b/queries_combined_8b.h5
+
+val_arrow_dir: ${DATA_ROOT}/data/processed/val
+val_teacher_h5_path: ${PROJECT_ROOT}/cache/teacher_8b/teacher_8b_val.h5
+
+batch_size: 512
+grad_accum: 1
+epochs: 15
+peak_lr: 5.0e-4                  # halved from 1e-3 (which diverged at peak)
+warmup_pct: 0.03
+num_workers: 8
+max_query_length: 512
+
+output_dir: ${PROJECT_ROOT}/outputs/phase9_query_proj4096_e15
+experiment: phase9_query_proj4096_e15
