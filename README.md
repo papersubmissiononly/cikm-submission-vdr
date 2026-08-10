@@ -1,6 +1,6 @@
 # DistilVDR
 
-Anonymous code release accompanying the CIKM 2026 submission
+Anonymous code release accompanying the submission
 **"DistilVDR: A Compact End-to-End Visual Document Retriever
 via Dual-Student Distillation."**
 
